@@ -1,0 +1,268 @@
+[
+  {
+    "id": "machine-learning-essentials",
+    "category": "Artificial Intelligence and Machine Learning",
+    "title": "Machine Learning Essentials",
+    "level": "Beginner",
+    "minutes": 60,
+    "description": "Frame a classification problem.",
+    "featured": true,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Features and labels",
+            "body": "Features are inputs available when predicting; the label is the outcome you want to predict.",
+            "example": "Use inquiry topic to predict a delay; never include actual resolution time as an input.",
+            "exercise": "What is the label in appointment attendance prediction?",
+            "answer": "Whether the visitor attended."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Baselines",
+            "body": "Compare a trained model with a simple rule on held-out examples.",
+            "example": "If 80% of inquiries are on time, always predicting on-time scores 80% accuracy.",
+            "exercise": "Why is accuracy alone misleading here?",
+            "answer": "That baseline misses every delayed inquiry."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "model-evaluation-and-drift",
+    "category": "Artificial Intelligence and Machine Learning",
+    "title": "Model Evaluation and Drift",
+    "level": "Advanced",
+    "minutes": 105,
+    "description": "Evaluate error costs and monitor changing data.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Decision thresholds",
+            "body": "A threshold converts a model score into a decision. Compare different thresholds on validation data using actual error costs.",
+            "example": "Ten false alarms at cost 1 and six missed cases at cost 8 cost 58.",
+            "exercise": "What if the missed-case cost is 3?",
+            "answer": "The total cost becomes 28."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Drift monitoring",
+            "body": "Monitor changes in both input data and labeled outcomes. Input changes alone do not establish worse predictions.",
+            "example": "After a redesign, mobile signups rise. Wait for conversion labels to assess recall.",
+            "exercise": "Which signal can you calculate before labels arrive?",
+            "answer": "The change in the share of mobile signups."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spreadsheet-data-cleaning",
+    "category": "Data Analytics",
+    "title": "Spreadsheet Data Cleaning",
+    "level": "Beginner",
+    "minutes": 55,
+    "description": "Prepare structured data for reporting.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Normalize values",
+            "body": "Preserve a raw copy and clean values in separate columns. A blank value may mean missing rather than zero.",
+            "example": "Use TRIM to group labels with stray trailing spaces.",
+            "exercise": "Should missing revenue be entered as zero?",
+            "answer": "Only when the source confirms the amount is zero."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Identify duplicates",
+            "body": "Choose a record key that matches the underlying activity before dropping repeated rows.",
+            "example": "Two rows with order O10 and different timestamps can be snapshots of one order.",
+            "exercise": "What makes a suitable deduplication key?",
+            "answer": "A stable order identifier, with a rule for choosing the latest snapshot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sql-for-business-decisions",
+    "category": "Data Analytics",
+    "title": "SQL for Business Decisions",
+    "level": "Intermediate",
+    "minutes": 90,
+    "description": "Summarize tables with SQL and avoid inflated figures.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Group and count",
+            "body": "GROUP BY sets the grain of a summary. COUNT(*) counts rows, while COUNT(column) skips nulls.",
+            "example": "SELECT channel, COUNT(*) FROM inquiries GROUP BY channel;",
+            "exercise": "How do you count by service instead?",
+            "answer": "Replace channel with service in both clauses."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Join at the right grain",
+            "body": "A one-to-many join repeats the parent row for each matching child. Aggregate children first to preserve parent totals.",
+            "example": "A $100 order and three event rows produce $300 if you sum directly after joining.",
+            "exercise": "How do you count events without inflating revenue?",
+            "answer": "Aggregate events by order ID before joining to orders."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "practical-statistics",
+    "category": "Data Science",
+    "title": "Practical Statistics",
+    "level": "Beginner",
+    "minutes": 70,
+    "description": "Summarize distributions and reason about uncertainty.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Center and spread",
+            "body": "The mean uses all values, while the median gives the midpoint and is often better for skewed distributions.",
+            "example": "Wait times of 2, 3, 3, 4, 48 give a median of 3 and a mean of 12.",
+            "exercise": "What would communicate long waits?",
+            "answer": "Report a high percentile alongside the median."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Sampling bias",
+            "body": "Random sampling reduces selection bias. Collecting more data from the wrong group does not fix coverage problems.",
+            "example": "Surveying only active customers misses people who stopped using the service.",
+            "exercise": "How would you improve coverage?",
+            "answer": "Include former customers in the sampling frame."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "experiment-design",
+    "category": "Data Science",
+    "title": "Experiment Design",
+    "level": "Advanced",
+    "minutes": 120,
+    "description": "Design and interpret controlled experiments.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Random assignment",
+            "body": "Random assignment balances expected confounders. Choose a unit that prevents participants from seeing both variants.",
+            "example": "Assign an onboarding variant by account when teammates share the workflow.",
+            "exercise": "Why is Monday versus Tuesday weaker?",
+            "answer": "Traffic patterns may differ between days independently of the variant."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Metrics and guardrails",
+            "body": "Choose a primary metric, safety metrics, and a stopping rule before observing results.",
+            "example": "A form variant increases completion but also increases invalid entries.",
+            "exercise": "What guardrail catches the tradeoff?",
+            "answer": "Track the valid submission rate or invalid-entry rate."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "prompting-for-reliable-answers",
+    "category": "Generative AI",
+    "title": "Prompting for Reliable Answers",
+    "level": "Beginner",
+    "minutes": 60,
+    "description": "Write grounded prompts and check answers.",
+    "featured": true,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Scope a prompt",
+            "body": "Specify the task, approved reference, output format, and behavior when facts are missing.",
+            "example": "Provide weekday hours and ask the model to acknowledge any omitted holiday hours.",
+            "exercise": "How do you check for unsupported answers?",
+            "answer": "Test an omitted holiday and verify the model acknowledges missing information."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Evaluate outputs",
+            "body": "Create tests for ordinary requests, edge cases, and unanswerable questions. Define success in advance.",
+            "example": "Score a correct lookup, a typo, and an unsupported policy request.",
+            "exercise": "Why reserve examples outside the prompt?",
+            "answer": "To see whether the prompt works beyond examples it already saw."
+          }
+        ]
+      }
+    ]
+  }
+]

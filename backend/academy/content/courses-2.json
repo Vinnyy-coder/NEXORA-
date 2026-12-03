@@ -1,0 +1,268 @@
+[
+  {
+    "id": "retrieval-for-grounded-ai",
+    "category": "Generative AI",
+    "title": "Retrieval for Grounded AI",
+    "level": "Intermediate",
+    "minutes": 95,
+    "description": "Find helpful sources and diagnose retrieval failures.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Choose chunks",
+            "body": "Preserve topic boundaries and keep facts with their exceptions and units.",
+            "example": "A refund section should retain the eligibility conditions alongside the refund period.",
+            "exercise": "How would you split a long policy?",
+            "answer": "Split by independently useful topics while retaining identifying headings."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Test retrieval separately",
+            "body": "Inspect the retrieved reference first, then check whether the generated answer follows it.",
+            "example": "A refund answer cannot be grounded if the relevant refund rules were never retrieved.",
+            "exercise": "What if all relevant facts appear but the answer invents a fee?",
+            "answer": "Review the grounding prompt and answer validation."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "responsive-web-foundations",
+    "category": "Web Development",
+    "title": "Responsive Web Foundations",
+    "level": "Beginner",
+    "minutes": 75,
+    "description": "Build semantic pages that fit different screens.",
+    "featured": true,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Semantic HTML",
+            "body": "Use landmarks and meaningful heading levels. Links navigate, while buttons perform actions.",
+            "example": "Use a button for a menu toggle and a nav element for navigation links.",
+            "exercise": "How do you label a form field?",
+            "answer": "Associate a visible label with the input ID."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Flexible layouts",
+            "body": "Let components change layout when width is constrained and check that they do not overflow.",
+            "example": "Cards can use grid-template-columns with auto-fit and a flexible minimum width.",
+            "exercise": "What should you test at 390px?",
+            "answer": "Check overflow, keyboard focus, and navigation usability."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "accessible-javascript-interfaces",
+    "category": "Web Development",
+    "title": "Accessible JavaScript Interfaces",
+    "level": "Intermediate",
+    "minutes": 90,
+    "description": "Communicate interaction states to all users.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Async states",
+            "body": "Represent loading, success, and error states explicitly and preserve input on failure.",
+            "example": "Change a button to Submitting, then show a receipt or an actionable error.",
+            "exercise": "Why is a spinner insufficient?",
+            "answer": "It does not tell all users what is happening; add descriptive status text."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Keyboard focus",
+            "body": "Move focus when it helps the user continue and keep errors associated with controls.",
+            "example": "Focus the first invalid field after a failed form submission.",
+            "exercise": "Where should focus go after closing a dialog?",
+            "answer": "Back to its trigger when the trigger still exists."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "python-for-automation",
+    "category": "Python Programming",
+    "title": "Python for Automation",
+    "level": "Beginner",
+    "minutes": 80,
+    "description": "Write small Python functions and process structured files.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Functions",
+            "body": "Return values to make calculations reusable and testable without parsing printed output.",
+            "example": "def total(items): return sum(item['amount'] for item in items)",
+            "exercise": "What does total([]) return?",
+            "answer": "Zero."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Working with JSON",
+            "body": "Load JSON with an explicit encoding and validate the result before processing.",
+            "example": "with open('records.json', encoding='utf-8') as handle: records = json.load(handle)",
+            "exercise": "How should malformed JSON be handled?",
+            "answer": "Catch JSONDecodeError, report the failure, and preserve the source file."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reliable-file-pipelines",
+    "category": "Python Programming",
+    "title": "Reliable File Pipelines",
+    "level": "Intermediate",
+    "minutes": 100,
+    "description": "Design safe writes and repeatable operations.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Atomic replacement",
+            "body": "Write to a temporary file in the same directory, close it, then replace the original.",
+            "example": "Use os.replace(temp_path, output_path) once the temporary write is complete.",
+            "exercise": "Why use the same filesystem?",
+            "answer": "Atomic replacement generally cannot cross filesystems."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Stable operation IDs",
+            "body": "Give each deliberate operation a stable ID so a retry can return the previously committed result.",
+            "example": "A lead write succeeds but the response is lost. An identical submission ID returns the original receipt.",
+            "exercise": "What about a deliberate new inquiry with the same text?",
+            "answer": "Assign a new submission ID."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cloud-deployment-basics",
+    "category": "Cloud Computing",
+    "title": "Cloud Deployment Basics",
+    "level": "Beginner",
+    "minutes": 65,
+    "description": "Configure a small web service and preserve data.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Runtime configuration",
+            "body": "Read the host-assigned port and pass secrets through runtime settings.",
+            "example": "A host supplies PORT while the app exposes a cheap health endpoint.",
+            "exercise": "Where should API credentials live?",
+            "answer": "In the host's runtime secret settings."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Persistent files",
+            "body": "Container files can be replaced on deploy. Store durable records on a configured persistent mount.",
+            "example": "Point the application at a mount such as /var/data.",
+            "exercise": "How do you verify it works?",
+            "answer": "Write a test record, restart the service, and read the record back."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "operate-a-web-service",
+    "category": "Cloud Computing",
+    "title": "Operate a Web Service",
+    "level": "Intermediate",
+    "minutes": 90,
+    "description": "Use logs, checks, and backups to operate a service.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Operational signals",
+            "body": "Request rates, errors, and latency describe different symptoms. Keep logs diagnostic without leaking secrets.",
+            "example": "Log a provider timeout and its route, then inspect recurring errors.",
+            "exercise": "Should you log full request bodies?",
+            "answer": "No; they may contain private data or credentials."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Recovery drills",
+            "body": "Backups are useful only when a restore succeeds and its data can be verified.",
+            "example": "Restore a nightly copy into disposable storage and compare record counts.",
+            "exercise": "What is the maximum loss window for a daily backup?",
+            "answer": "Roughly 24 hours if the last backup completed successfully."
+          }
+        ]
+      }
+    ]
+  }
+]

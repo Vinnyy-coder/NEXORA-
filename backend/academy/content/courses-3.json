@@ -1,0 +1,230 @@
+[
+  {
+    "id": "security-and-privacy-essentials",
+    "category": "Cybersecurity",
+    "title": "Security and Privacy Essentials",
+    "level": "Beginner",
+    "minutes": 70,
+    "description": "Protect accounts and recognize suspicious requests.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Credentials",
+            "body": "Use unique passwords and multifactor authentication. Rotate credentials that appear in chat or logs.",
+            "example": "Replace a key shown in a screenshot and remove the published image.",
+            "exercise": "Why is removing the image insufficient?",
+            "answer": "A copy may already exist, so the key must be replaced."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Phishing awareness",
+            "body": "Verify urgent requests with a trusted channel instead of following supplied links.",
+            "example": "Navigate to a service directly when an email claims it needs an urgent password reset.",
+            "exercise": "What if the message claims to come from your manager?",
+            "answer": "Verify through a known contact method."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "defensive-application-design",
+    "category": "Cybersecurity",
+    "title": "Defensive Application Design",
+    "level": "Intermediate",
+    "minutes": 90,
+    "description": "Protect records with server-side access controls.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Authorization",
+            "body": "Authentication establishes identity; authorization determines which records and actions are allowed.",
+            "example": "Require an admin session at the API before returning contact details.",
+            "exercise": "Is hiding the dashboard link sufficient?",
+            "answer": "No. Direct API requests must still be denied when unauthorized."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Data minimization",
+            "body": "Return only the data needed for the current task. Avoid putting private data in logs or error messages.",
+            "example": "Provide a public receipt ID and reserve full lead details for admin.",
+            "exercise": "What should an internal failure log include?",
+            "answer": "The failed operation and diagnostic identifier without raw private fields."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "build-an-api-workflow",
+    "category": "Full Stack Development",
+    "title": "Build an API Workflow",
+    "level": "Beginner",
+    "minutes": 85,
+    "description": "Trace a validated request from browser to storage.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "API contract",
+            "body": "Specify required fields and the response shape before connecting a frontend form.",
+            "example": "A lead request returns a receipt ID and time after validation and saving.",
+            "exercise": "How should the browser handle an invalid email response?",
+            "answer": "Preserve entered values and show an error beside the email field."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Server authority",
+            "body": "The UI helps users enter valid values; the backend validates and controls persistence independently.",
+            "example": "A form can check required fields instantly, while FastAPI repeats validation for all clients.",
+            "exercise": "Why validate both places?",
+            "answer": "For usability in the UI and enforcement at the API boundary."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "test-end-to-end-flows",
+    "category": "Full Stack Development",
+    "title": "Test End-to-End Flows",
+    "level": "Advanced",
+    "minutes": 115,
+    "description": "Verify real behavior and recovery across layers.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Test the workflow",
+            "body": "Check user-visible outcomes and the persisted state using normal entry points.",
+            "example": "Submit a lead, get a receipt, then authenticate and find it in the dashboard.",
+            "exercise": "How would you catch premature success?",
+            "answer": "Force a write failure and verify the API does not issue a receipt."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Verify retries",
+            "body": "Simulate a failure between dependent writes and replay the same request ID.",
+            "example": "After a failed activity write, retry the submission and compare both record counts.",
+            "exercise": "What is a passing outcome?",
+            "answer": "One lead and one matching activity with the original receipt."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dashboard-metrics",
+    "category": "Business Intelligence",
+    "title": "Dashboard Metrics",
+    "level": "Beginner",
+    "minutes": 60,
+    "description": "Define useful metrics and choose charts.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Metric definitions",
+            "body": "Specify the numerator, denominator, time window, and exclusions before displaying a rate.",
+            "example": "Follow-up rate is contacted leads divided by eligible leads in the specified period.",
+            "exercise": "What if the denominator is zero?",
+            "answer": "Show no data or not applicable rather than a zero percentage."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Chart choices",
+            "body": "Use bars to compare categories and lines for ordered time. Label units and explain missing data.",
+            "example": "Display weekly follow-up rate with a line chart.",
+            "exercise": "What chart compares status counts?",
+            "answer": "A bar chart, because status is categorical."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "trustworthy-kpi-reporting",
+    "category": "Business Intelligence",
+    "title": "Trustworthy KPI Reporting",
+    "level": "Intermediate",
+    "minutes": 90,
+    "description": "Check reporting grain and reconcile source totals.",
+    "featured": false,
+    "provider": "Nexora Academy",
+    "modules": [
+      {
+        "title": "Foundations",
+        "lessons": [
+          {
+            "id": "lesson-1",
+            "title": "Fact grain",
+            "body": "Document what one record represents before joining or aggregating tables.",
+            "example": "One row per inquiry becomes multiple rows after joining status history.",
+            "exercise": "How can you audit an inflated total?",
+            "answer": "Compare joined row count against distinct inquiry IDs and the source total."
+          }
+        ]
+      },
+      {
+        "title": "Application",
+        "lessons": [
+          {
+            "id": "lesson-2",
+            "title": "Reconciliation",
+            "body": "Compare figures to the source for an agreed time range and disclose freshness and time zones.",
+            "example": "Reconcile by UTC date before showing dates in local time.",
+            "exercise": "What may happen around midnight?",
+            "answer": "A single event can fall on different calendar days in different time zones."
+          }
+        ]
+      }
+    ]
+  }
+]
