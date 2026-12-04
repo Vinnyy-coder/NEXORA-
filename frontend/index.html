@@ -1,2 +1,46 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#101c3b"><meta name="description" content="Nexora AI answers business questions, captures leads, and simplifies follow-up."><link rel="icon" type="image/svg+xml" href="/src/assets/nexora.svg"><title>Nexora AI | Business Automation Assistant</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101c3b">
+  <meta name="description" content="Nexora AI answers business questions, captures leads, and simplifies follow-up.">
+  <link rel="icon" type="image/svg+xml" href="/src/assets/nexora.svg">
+  <title>Nexora AI | Business Automation Assistant</title>
+  <script>
+    window.addEventListener('error', event => {
+      if (!(event.target instanceof HTMLScriptElement) || event.target.type !== 'module') return
+
+      const retryURL = new URL(location.href)
+      const alreadyRetried = retryURL.searchParams.has('_nexora_retry')
+      retryURL.searchParams.set('_nexora_retry', Date.now())
+      if (!alreadyRetried) {
+        location.replace(retryURL.href)
+        return
+      }
+
+      function showRetry() {
+        document.getElementById('startup-status').textContent = 'Nexora couldn’t load. Check your connection and try again.'
+        const retry = document.getElementById('startup-retry')
+        retry.href = retryURL.href
+        retry.hidden = false
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', showRetry, {once: true})
+      } else {
+        showRetry()
+      }
+    }, true)
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <section id="startup" aria-label="Nexora AI" style="max-width:32rem;margin:12vh auto;padding:1.5rem;font-family:system-ui,sans-serif;color:#101c3b">
+    <h1>Nexora AI</h1>
+    <p id="startup-status" role="status">Loading Nexora…</p>
+    <a id="startup-retry" href="" hidden>Try again</a>
+    <noscript><p>Enable JavaScript to use Nexora.</p></noscript>
+  </section>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

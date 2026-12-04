@@ -1,4 +1,5 @@
 import logging
+import re
 import secrets
 
 from fastapi import FastAPI, Request
@@ -17,6 +18,7 @@ app.add_middleware(SessionMiddleware, secret_key=SESSION_SECRET or secrets.token
 app.include_router(router)
 app.include_router(academy_router)
 dist = ROOT / "frontend" / "dist"
+hashed_asset = re.compile(r"/assets/[^/]+-[\w-]{8}\.[a-z0-9]+")
 if (dist / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
 
@@ -26,8 +28,11 @@ async def response_headers(request: Request, call_next):
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
-    if request.url.path.startswith("/api"):
+    path = request.url.path
+    if path.startswith("/api") or response.status_code >= 400:
         response.headers["Cache-Control"] = "no-store"
+    elif response.status_code in (200, 206, 304) and hashed_asset.fullmatch(path):
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     return response
 
 
@@ -46,4 +51,4 @@ def frontend():
     index = dist / "index.html"
     if not index.is_file():
         return JSONResponse({"detail": "Build the frontend with npm run build, or use the Vite dev server."}, status_code=503)
-    return FileResponse(index, headers={"Cache-Control": "no-cache"})
+    return FileResponse(index, headers={"Cache-Control": "no-store"})
