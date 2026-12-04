@@ -50,12 +50,12 @@ class AcademyStore(JsonStore):
     def state(self, learner_id):
         if not learner_id:
             return {}
-        with self.lock:
+        with self.transaction():
             return self._read(f"{learner_id}.json", {})
 
     def update(self, learner_id, course_id, lesson_id=None, completed=None):
-        with self.lock:
-            state = self.state(learner_id)
+        with self.transaction():
+            state = self._read(f"{learner_id}.json", {})
             if lesson_id is not None and course_id not in state:
                 raise HTTPException(409, "Enroll before saving lesson progress.")
             enrollment = state.setdefault(course_id, {"enrolled_at": timestamp(), "completed": [], "last_lesson": None})

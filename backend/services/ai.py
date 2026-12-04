@@ -1,3 +1,4 @@
+import logging
 import os
 
 import httpx
@@ -13,12 +14,17 @@ DEFAULT_PROMPT = (
 )
 
 
-async def reply(question, history):
+async def reply(question, history, oidc_token=None):
     key = os.getenv("LLM_API_KEY")
     model = os.getenv("LLM_MODEL")
+    base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
+    if os.getenv("VERCEL") == "1":
+        base_url = "https://ai-gateway.vercel.sh/v1"
+        key = oidc_token
+        model = "anthropic/claude-haiku-4.5"
     if not key or not model:
         raise HTTPException(503, "The AI assistant is not configured. You can still contact us.")
-    url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/") + "/chat/completions"
+    url = base_url.rstrip("/") + "/chat/completions"
     payload = {"model": model, "messages": [
         {"role": "system", "content": os.getenv("SYSTEM_PROMPT") or DEFAULT_PROMPT},
         *(turn.model_dump() for turn in history),
@@ -34,5 +40,8 @@ async def reply(question, history):
             if not isinstance(answer, str) or not answer.strip():
                 raise ValueError("Missing model answer")
             return answer.strip()
+    except httpx.HTTPStatusError as exc:
+        logging.getLogger(__name__).warning("Model endpoint returned HTTP %s", exc.response.status_code)
+        raise HTTPException(502, "The AI assistant is temporarily unavailable. Please try again.") from None
     except (httpx.HTTPError, ValueError, IndexError, KeyError, TypeError):
         raise HTTPException(502, "The AI assistant is temporarily unavailable. Please try again.") from None

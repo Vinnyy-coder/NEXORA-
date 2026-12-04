@@ -56,15 +56,15 @@ Run one service instance with one Uvicorn worker. The JSON lock is process-local
 
 See [Render's Docker instructions](https://render.com/docs/docker) and [persistent disk documentation](https://render.com/docs/disks).
 
-## Deploy the frontend on Vercel
+## Deploy Nexora on Vercel
 
-1. Deploy FastAPI using the persistent-disk setup above. Confirm that the backend's HTTPS `/api/health` endpoint returns `{"status":"ok"}`. Keep Gemini credentials, the admin password, and the session secret on the backend service.
-2. Import [NEXORA-](https://github.com/Vinnyy-coder/NEXORA-) into Vercel. Choose `frontend` as the root directory and Vite as the framework preset.
-3. Set the Vercel project environment variable `NEXORA_API_ORIGIN` to the deployed backend's HTTPS origin, for example `https://your-nexora-backend.onrender.com`. Configure it for each environment you deploy.
-4. Deploy. The Vercel configuration sends browser requests under `/api` to FastAPI and serves React for direct links to the assistant, admin, and Academy pages.
-5. At the Vercel URL, verify the health route, request a chatbot answer, add a fictional lead, check admin sign-in, enroll in a course, and confirm progress survives refresh. Restart the FastAPI service and verify the lead and course progress are still present.
+1. Import the repository from its root with the FastAPI preset. The root Vercel configuration builds React and serves the frontend and API from one deployment.
+2. Connect a Neon Postgres database to the production environment. The integration sets `DATABASE_URL`. Leads, activity, conversation counts, and Academy progress persist in Postgres on Vercel.
+3. Set production secrets `ADMIN_PASSWORD` (at least 16 characters) and `SESSION_SECRET` (at least 32 characters).
+4. Enable Vercel OIDC and ensure the project can use AI Gateway. The hosted assistant authenticates with the function's OIDC token and uses Claude Haiku 4.5.
+5. Deploy to production and verify the public home page, `/api/health`, a chat reply, admin sign-in, and Academy enrollment and progress.
 
-Vercel serves the interface. The FastAPI host owns the persistent JSON storage. See [Vercel rewrites](https://vercel.com/docs/rewrites) and [Render persistent disks](https://render.com/docs/disks).
+The local development and Render configurations still support filesystem storage and the configured chat provider.
 
 ## Verify locally
 

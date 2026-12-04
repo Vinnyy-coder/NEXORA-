@@ -38,8 +38,8 @@ def create_lead(body: LeadInput, response: Response):
 
 
 @router.post("/chat")
-async def chat(body: ChatInput):
-    answer = await reply(body.message, body.history)
+async def chat(body: ChatInput, request: Request):
+    answer = await reply(body.message, body.history, request.headers.get("x-vercel-oidc-token"))
     await run_in_threadpool(store.record_conversation, str(body.conversation_id))
     return {"answer": answer}
 

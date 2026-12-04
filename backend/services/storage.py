@@ -1,10 +1,14 @@
 import json
 import os
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import RLock
 from uuid import uuid4
+
+from . import postgres
 
 
 class StorageError(RuntimeError):
@@ -21,8 +25,38 @@ class JsonStore:
     def __init__(self, directory: Path):
         self.directory = directory
         self.lock = RLock()
+        self.database = postgres.DATABASE_URL
+        self.connection = ContextVar("connection", default=None)
+
+    @contextmanager
+    def transaction(self):
+        if not self.database:
+            with self.lock:
+                yield
+            return
+
+        try:
+            with postgres.connect(self.database, connect_timeout=5) as connection:
+                connection.execute("SELECT pg_advisory_xact_lock(415764390)")
+                connection.execute(
+                    "CREATE TABLE IF NOT EXISTS nexora_documents "
+                    "(namespace text, name text, data jsonb NOT NULL, PRIMARY KEY (namespace, name))"
+                )
+                token = self.connection.set(connection)
+                try:
+                    yield
+                finally:
+                    self.connection.reset(token)
+        except postgres.DatabaseError as exc:
+            raise StorageError("Database transaction failed") from exc
 
     def _read(self, name, default):
+        if connection := self.connection.get():
+            row = connection.execute(
+                "SELECT data FROM nexora_documents WHERE namespace = %s AND name = %s",
+                (self.directory.name, name),
+            ).fetchone()
+            return row[0] if row else default
         path = self.directory / name
         try:
             content = path.read_text(encoding="utf-8")
@@ -40,6 +74,13 @@ class JsonStore:
             raise StorageError(f"Cannot read {name}") from exc
 
     def _write(self, name, data):
+        if connection := self.connection.get():
+            connection.execute(
+                "INSERT INTO nexora_documents VALUES (%s, %s, %s) "
+                "ON CONFLICT (namespace, name) DO UPDATE SET data = EXCLUDED.data",
+                (self.directory.name, name, postgres.Jsonb(data)),
+            )
+            return
         temp_path = None
         try:
             self.directory.mkdir(parents=True, exist_ok=True)
@@ -74,13 +115,19 @@ class JsonStore:
             rows = self._read(name, [])
             if not any(row.get("id") == record_id for row in rows):
                 self._write(name, [record, *rows])
+        if connection := self.connection.get():
+            connection.execute(
+                "DELETE FROM nexora_documents WHERE namespace = %s AND name = %s",
+                (self.directory.name, ".pending-lead.json"),
+            )
+            return
         try:
             (self.directory / ".pending-lead.json").unlink()
         except OSError as exc:
             raise StorageError("Cannot finish the lead transaction") from exc
 
     def create_lead(self, values):
-        with self.lock:
+        with self.transaction():
             self._recover()
             leads = self._read("leads.json", [])
             self._read("activities.json", [])
@@ -95,7 +142,7 @@ class JsonStore:
             return lead, True
 
     def record_conversation(self, conversation_id):
-        with self.lock:
+        with self.transaction():
             rows = self._read("conversations.json", [])
             existing = next((row for row in rows if row.get("id") == conversation_id), None)
             if existing:
@@ -106,7 +153,7 @@ class JsonStore:
             self._write("conversations.json", rows)
 
     def dashboard(self, query, status):
-        with self.lock:
+        with self.transaction():
             self._recover()
             leads = self._read("leads.json", [])
             activities = self._read("activities.json", [])
@@ -121,7 +168,7 @@ class JsonStore:
                     "leads": matched}
 
     def update_status(self, lead_id, status):
-        with self.lock:
+        with self.transaction():
             self._recover()
             rows = self._read("leads.json", [])
             for row in rows:
