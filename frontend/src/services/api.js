@@ -13,7 +13,12 @@ export async function api(path, {method = 'GET', data, signal} = {}) {
       {'Content-Type': 'application/json', 'X-Nexora-Action': '1'},
     body: data === undefined ? undefined : JSON.stringify(data),
   })
-  const result = await response.json()
+  const result = response.headers.get('content-type')?.includes('application/json')
+    ? await response.json().catch(() => null) : null
+  if (result === null) {
+    if (response.status === 401) throw new ApiError(503, 'The site API is unavailable. Open Nexora using its public production link.')
+    throw new ApiError(503, 'The site API is temporarily unavailable. Please try again.')
+  }
   if (!response.ok) throw new ApiError(response.status, result.detail)
   return result
 }

@@ -42,6 +42,8 @@ with TemporaryDirectory() as directory:
         assert json.loads((data / "activities.json").read_text())[0]["lead_id"] == lead_id
         assert login().status_code == 200
         assert client.get("/api/admin/dashboard?q=example").json()["leads"][0]["id"] == lead_id
+        assert client.get(f"/api/admin/dashboard?q={lead_id}").json()["leads"][0]["id"] == lead_id
+        assert client.get("/api/admin/dashboard?q=follow-up").json()["leads"][0]["id"] == lead_id
         assert client.get("/api/admin/dashboard?q=missing").json()["leads"] == []
         assert client.patch(f"/api/admin/leads/{lead_id}", json={"status": "Contacted"}, headers=headers).status_code == 200
         assert len(client.get("/api/admin/dashboard?status=Contacted").json()["leads"]) == 1

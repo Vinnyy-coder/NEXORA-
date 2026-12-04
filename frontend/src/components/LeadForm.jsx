@@ -28,10 +28,13 @@ export function LeadForm() {
       return
     }
     working.current = true
-    submission.current ||= crypto.randomUUID()
+    const submittedValues = JSON.stringify(data)
+    if (submission.current?.values !== submittedValues) {
+      submission.current = {values: submittedValues, id: crypto.randomUUID()}
+    }
     setState({busy:true, fields:{}})
     try {
-      const result = await api('/leads', {method:'POST', data:{...data, submission_id:submission.current}})
+      const result = await api('/leads', {method:'POST', data:{...data, submission_id:submission.current.id}})
       form.reset()
       submission.current = null
       setState({receipt:result.id, fields:{}})

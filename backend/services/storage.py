@@ -161,7 +161,7 @@ class JsonStore:
             matched = [lead for lead in leads if (
                 (not status or lead.get("status") == status)
                 and (not query or any(query in str(lead.get(field, "")).casefold()
-                                     for field in ("name", "email", "company", "service", "phone")))
+                                     for field in ("id", "name", "email", "company", "service", "phone", "message")))
             )]
             return {"total_leads": len(leads), "recent_leads": leads[:5],
                     "total_conversations": len(conversations), "recent_activities": activities[:10],

@@ -25,6 +25,7 @@ export function Assistant() {
         <label className="sr-only" htmlFor="question">Your question</label>
         <div className="composer"><input id="question" placeholder="Ask Nexora AI a question…" value={chat.draft} onChange={event => chat.setDraft(event.target.value)} maxLength={1000}/><button className="button" disabled={chat.pending || !chat.draft.trim()} aria-label="Send question"><ArrowUp size={20}/></button></div>
         <p>Avoid sharing personal or confidential information in chat.</p>
+        <p><a href="/#contact">Send an inquiry to the Nexora team</a> if you’d like a follow-up.</p>
       </form>
     </section>
   </div></main><Footer/></>

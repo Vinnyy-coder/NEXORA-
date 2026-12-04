@@ -61,8 +61,11 @@ See [Render's Docker instructions](https://render.com/docs/docker) and [persiste
 1. Import the repository from its root with the FastAPI preset. The root Vercel configuration builds React and serves the frontend and API from one deployment.
 2. Connect a Neon Postgres database to the production environment. The integration sets `DATABASE_URL`. Leads, activity, conversation counts, and Academy progress persist in Postgres on Vercel.
 3. Set production secrets `ADMIN_PASSWORD` (at least 16 characters) and `SESSION_SECRET` (at least 32 characters).
-4. Enable Vercel OIDC and ensure the project can use AI Gateway. The hosted assistant authenticates with the function's OIDC token and uses Claude Haiku 4.5.
-5. Deploy to production and verify the public home page, `/api/health`, a chat reply, admin sign-in, and Academy enrollment and progress.
+4. Configure `LLM_API_KEY`, `LLM_MODEL`, and `LLM_BASE_URL` as server-side production environment variables to use your own provider. Without a provider key, the hosted assistant uses Vercel OIDC and Claude Haiku 4.5 through AI Gateway, which must be enabled for the project.
+5. Deploy to production and share the production domain shown in the project's Domains settings. For this project it is [nexora-mauve-three.vercel.app](https://nexora-mauve-three.vercel.app). Vercel's Standard Protection gates generated deployment aliases, while the production domain is accessible to visitors.
+6. Verify the public home page, `/api/health`, a chat reply, admin sign-in, and Academy enrollment and progress. Send a fictional inquiry from the contact form and use its reference to find it in the admin dashboard.
+
+Visitors who want a reply from the team can use **Talk to us**. Contact submissions appear under **Lead records** on the signed-in admin dashboard, which refreshes every 30 seconds while visible. Search by inquiry reference, contact details, or message text. Chat sessions are tracked as aggregate activity.
 
 The local development and Render configurations still support filesystem storage and the configured chat provider.
 

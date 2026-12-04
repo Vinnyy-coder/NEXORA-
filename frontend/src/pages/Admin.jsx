@@ -35,24 +35,37 @@ export function Admin() {
   const [status,setStatus] = useState('')
   const [selected,setSelected] = useState(null)
   const [error,setError] = useState('')
+  const [loadError,setLoadError] = useState('')
   const [busy,setBusy] = useState(false)
   const [refresh,setRefresh] = useState(0)
   useEffect(() => {
     if (session === 'signed-out') return
     const controller = new AbortController()
-    const timer = setTimeout(async () => {
+    let timer
+    async function loadDashboard() {
       const params = new URLSearchParams({q:query})
       if (status) params.set('status',status)
       try {
         const result = await api('/admin/dashboard?'+params,{signal:controller.signal})
+        if (controller.signal.aborted) return
         setDashboard(result)
         setSession('signed-in')
+        setLoadError('')
       } catch (error) {
         if (controller.signal.aborted) return
-        if (error.status === 401) { setSession('signed-out'); setDashboard(null); setSelected(null) }
-        else setError(error.message)
+        if (error.status === 401) {
+          setSession('signed-out'); setDashboard(null); setSelected(null)
+          return
+        }
+        setLoadError(error.message)
       }
-    }, query ? 200 : 0)
+      if (session === 'signed-in') timer = setTimeout(refreshVisibleDashboard, 30000)
+    }
+    function refreshVisibleDashboard() {
+      if (document.visibilityState === 'visible') loadDashboard()
+      else timer = setTimeout(refreshVisibleDashboard, 30000)
+    }
+    timer = setTimeout(loadDashboard, query ? 200 : 0)
     return () => {clearTimeout(timer); controller.abort()}
   }, [session,query,status,refresh])
 
@@ -74,16 +87,17 @@ export function Admin() {
   }
 
   return <><Header/><main className="app-bg"><div className="wrap app-content">
-    {session === 'signed-out' ? <Login onLogin={() => {setError(''); setSession('checking')}}/> :
+    {session === 'signed-out' ? <Login onLogin={() => {setError(''); setLoadError(''); setSession('checking')}}/> :
       <>
       <div className="page-title dashboard-title"><div><h1>Admin dashboard</h1><p>Review inquiries, update status, and track recent activity.</p></div>{session==='signed-in' && <button className="button secondary" onClick={logout}><LogOut size={17}/> Sign out</button>}</div>
-      {error && <div className="alert error" role="alert">{error} <button type="button" onClick={() => {setError('');setRefresh(value => value+1)}}>Reload dashboard</button></div>}
-      {!dashboard && !error && <p role="status">Loading dashboard…</p>}
+      {error && <div className="alert error" role="alert">{error}</div>}
+      {loadError && <div className="alert error" role="alert">{loadError} <button type="button" onClick={() => setRefresh(value => value+1)}>Retry</button></div>}
+      {!dashboard && !loadError && <p role="status">Loading dashboard…</p>}
       {dashboard && <>
         <div className="metrics">
           {[[Users,'Total Leads',dashboard.total_leads],[Inbox,'Recent Leads',dashboard.recent_leads.length],[MessageSquare,'Total Chatbot Conversations',dashboard.total_conversations]].map(([Icon,title,value]) => <div className="panel metric" key={title}><span className="feature-icon"><Icon size={20}/></span><div><p>{title}</p><strong>{value}</strong></div></div>)}
         </div>
-        <section className="panel admin-panel"><div className="section-head"><h2>Lead records</h2><div className="table-tools"><label className="search"><Search size={17}/><span className="sr-only">Search leads</span><input type="search" placeholder="Search leads…" value={query} maxLength={100} onChange={event => setQuery(event.target.value)}/></label><label><span className="sr-only">Filter status</span><select value={status} onChange={event => setStatus(event.target.value)}><option value="">All statuses</option>{statuses.map(value => <option key={value}>{value}</option>)}</select></label></div></div>
+        <section className="panel admin-panel"><div className="section-head"><h2>Lead records</h2><div className="table-tools"><label className="search"><Search size={17}/><span className="sr-only">Search leads</span><input type="search" placeholder="Search leads…" value={query} maxLength={100} onChange={event => setQuery(event.target.value)}/></label><label><span className="sr-only">Filter status</span><select value={status} onChange={event => setStatus(event.target.value)}><option value="">All statuses</option>{statuses.map(value => <option key={value}>{value}</option>)}</select></label><button className="link-button" type="button" onClick={() => setRefresh(value => value+1)}>Refresh</button></div></div>
           {dashboard.leads.length ? <div className="table-wrap"><table><thead><tr><th>Name</th><th>Company</th><th>Service</th><th>Status</th><th>Received</th><th>Details</th></tr></thead><tbody>
           {dashboard.leads.map(lead => <tr key={lead.id}><td><strong>{lead.name}</strong><br/><span>{lead.email}</span></td><td>{lead.company}</td><td>{lead.service}</td><td><span className="badge">{lead.status}</span></td><td>{date(lead.created_at)}</td><td><button className="link-button" onClick={() => setSelected(lead)}>View<span className="sr-only"> {lead.name}</span></button></td></tr>)}
           </tbody></table></div> : <p className="empty" role="status">{query || status ? 'No leads match these filters.' : 'No leads have been submitted yet.'}</p>}

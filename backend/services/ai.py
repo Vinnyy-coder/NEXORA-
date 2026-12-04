@@ -18,7 +18,7 @@ async def reply(question, history, oidc_token=None):
     key = os.getenv("LLM_API_KEY")
     model = os.getenv("LLM_MODEL")
     base_url = os.getenv("LLM_BASE_URL", "https://api.openai.com/v1")
-    if os.getenv("VERCEL") == "1":
+    if os.getenv("VERCEL") == "1" and not key:
         base_url = "https://ai-gateway.vercel.sh/v1"
         key = oidc_token
         model = "anthropic/claude-haiku-4.5"
